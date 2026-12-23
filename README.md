@@ -88,42 +88,42 @@ Methodology: this library and each competitor are measured alternately inside th
 
 ### Throughput overview (large inputs, GB/s median)
 
-| API surface | 4 KB | 1 MB | 10 MB |
-| --- | ---: | ---: | ---: |
-| XXH64 one-shot (`Sum64`) | 14.31 | 14.61 | 14.07 |
+| API surface                        |  4 KB |  1 MB | 10 MB |
+| ---------------------------------- | ----: | ----: | ----: |
+| XXH64 one-shot (`Sum64`)           | 14.31 | 14.61 | 14.07 |
 | XXH64 streaming (`Digest64.Write`) | 14.39 | 14.52 | 14.07 |
-| XXH32 one-shot (`Sum32`) | 7.34 | 7.31 | 7.21 |
-| XXH32 streaming (`Digest32.Write`) | 7.34 | 7.33 | 7.22 |
+| XXH32 one-shot (`Sum32`)           |  7.34 |  7.31 |  7.21 |
+| XXH32 streaming (`Digest32.Write`) |  7.34 |  7.33 |  7.22 |
 
 The zero-copy `String` surfaces land in the same band (XXH64: 14.15–14.61 GB/s; XXH32: 7.21–7.33 GB/s). Every measured combination — all length tiers from 0 B to 10 MB × all API surfaces — reports **0 B/op and 0 allocs/op**.
 
 ### XXH64 vs cespare/xxhash v2.3.0 (GB/s median, darwin/arm64)
 
-| Surface / size | xxh2 | cespare purego | Δ vs purego | cespare asm (arm64) | Δ vs asm |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| one-shot / 4 KB | 14.31 | 14.26 | +0.3% (tie) | 14.56 | -1.7% |
-| one-shot / 1 MB | 14.61 | 14.46 | **+1.0%** | 14.57 | +0.3% |
-| one-shot / 10 MB | 14.07 | 14.13 | -0.4% (tie) | 14.15 | -0.6% |
-| String / 4 KB | 14.34 | 14.32 | +0.1% (tie) | 14.58 | -1.6% |
-| String / 1 MB | 14.61 | 14.48 | **+0.9%** | 14.58 | +0.2% |
-| String / 10 MB | 14.15 | 14.12 | +0.2% (tie) | 14.16 | -0.1% |
-| streaming / 4 KB | 14.39 | 14.25 | **+1.0%** | 14.44 | -0.3% |
-| streaming / 1 MB | 14.52 | 14.39 | **+0.9%** | 14.56 | -0.3% |
-| streaming / 10 MB | 14.07 | 14.11 | -0.3% (tie) | 14.18 | -0.8% |
+| Surface / size    |  xxh2 | cespare purego | Δ vs purego | cespare asm (arm64) | Δ vs asm |
+| ----------------- | ----: | -------------: | ----------: | ------------------: | -------: |
+| one-shot / 4 KB   | 14.31 |          14.26 | +0.3% (tie) |               14.56 |    -1.7% |
+| one-shot / 1 MB   | 14.61 |          14.46 |   **+1.0%** |               14.57 |    +0.3% |
+| one-shot / 10 MB  | 14.07 |          14.13 | -0.4% (tie) |               14.15 |    -0.6% |
+| String / 4 KB     | 14.34 |          14.32 | +0.1% (tie) |               14.58 |    -1.6% |
+| String / 1 MB     | 14.61 |          14.48 |   **+0.9%** |               14.58 |    +0.2% |
+| String / 10 MB    | 14.15 |          14.12 | +0.2% (tie) |               14.16 |    -0.1% |
+| streaming / 4 KB  | 14.39 |          14.25 |   **+1.0%** |               14.44 |    -0.3% |
+| streaming / 1 MB  | 14.52 |          14.39 |   **+0.9%** |               14.56 |    -0.3% |
+| streaming / 10 MB | 14.07 |          14.11 | -0.3% (tie) |               14.18 |    -0.8% |
 
 ### XXH32 vs felixbuenemann/xxhash32 @ 1c040d7 (GB/s median, darwin/arm64)
 
-| Surface / size | xxh2 | felix purego | Δ vs purego | felix asm (arm64) | Δ vs asm |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| one-shot / 4 KB | 7.34 | 7.34 | +0.0% (tie) | 7.34 | +0.0% |
-| one-shot / 1 MB | 7.31 | 7.32 | -0.1% (tie) | 7.30 | +0.2% |
-| one-shot / 10 MB | 7.21 | 7.19 | +0.3% (tie) | 7.21 | +0.1% |
-| String / 4 KB | 7.33 | 7.34 | -0.0% (tie) | 7.36 | -0.4% |
-| String / 1 MB | 7.31 | 7.31 | +0.0% (tie) | 7.32 | -0.1% |
-| String / 10 MB | 7.21 | 7.21 | +0.1% (tie) | 7.22 | -0.1% |
-| streaming / 4 KB | 7.34 | 7.33 | +0.2% (tie) | 7.33 | +0.2% |
-| streaming / 1 MB | 7.33 | 7.32 | +0.0% (tie) | 7.32 | +0.1% |
-| streaming / 10 MB | 7.22 | 7.21 | +0.1% (tie) | 7.26 | -0.5% |
+| Surface / size    | xxh2 | felix purego | Δ vs purego | felix asm (arm64) | Δ vs asm |
+| ----------------- | ---: | -----------: | ----------: | ----------------: | -------: |
+| one-shot / 4 KB   | 7.34 |         7.34 | +0.0% (tie) |              7.34 |    +0.0% |
+| one-shot / 1 MB   | 7.31 |         7.32 | -0.1% (tie) |              7.30 |    +0.2% |
+| one-shot / 10 MB  | 7.21 |         7.19 | +0.3% (tie) |              7.21 |    +0.1% |
+| String / 4 KB     | 7.33 |         7.34 | -0.0% (tie) |              7.36 |    -0.4% |
+| String / 1 MB     | 7.31 |         7.31 | +0.0% (tie) |              7.32 |    -0.1% |
+| String / 10 MB    | 7.21 |         7.21 | +0.1% (tie) |              7.22 |    -0.1% |
+| streaming / 4 KB  | 7.34 |         7.33 | +0.2% (tie) |              7.33 |    +0.2% |
+| streaming / 1 MB  | 7.33 |         7.32 | +0.0% (tie) |              7.32 |    +0.1% |
+| streaming / 10 MB | 7.22 |         7.21 | +0.1% (tie) |              7.26 |    -0.5% |
 
 ### Verdict summary (final measurement round, 2026-12-22)
 
@@ -155,25 +155,25 @@ The zero-copy `String` surfaces land in the same band (XXH64: 14.15–14.61 GB/s
 
 Twelve top-level functions:
 
-| Category | Functions |
-| --- | --- |
-| One-shot (8) | `Sum32` `Sum64` `Sum32String` `Sum64String` `Sum32Seed` `Sum64Seed` `Sum32StringSeed` `Sum64StringSeed` |
-| Streaming constructors (4) | `New32` `New32WithSeed` `New64` `New64WithSeed` |
+| Category                   | Functions                                                                                               |
+| -------------------------- | ------------------------------------------------------------------------------------------------------- |
+| One-shot (8)               | `Sum32` `Sum64` `Sum32String` `Sum64String` `Sum32Seed` `Sum64Seed` `Sum32StringSeed` `Sum64StringSeed` |
+| Streaming constructors (4) | `New32` `New32WithSeed` `New64` `New64WithSeed`                                                         |
 
 Exported error values and constants:
 
-| Category | Symbols |
-| --- | --- |
-| Sentinel errors (returned by `UnmarshalBinary`, the library's only error path) | `ErrSnapshotMagic` `ErrSnapshotLength` `ErrBufferCount` |
-| Snapshot size bounds | `MaxSnapshotLen32` (= 48) `MaxSnapshotLen64` (= 80) — use to preallocate buffers or size fixed storage for snapshots |
+| Category                                                                       | Symbols                                                                                                              |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| Sentinel errors (returned by `UnmarshalBinary`, the library's only error path) | `ErrSnapshotMagic` `ErrSnapshotLength` `ErrBufferCount`                                                              |
+| Snapshot size bounds                                                           | `MaxSnapshotLen32` (= 48) `MaxSnapshotLen64` (= 80) — use to preallocate buffers or size fixed storage for snapshots |
 
 `Digest32` / `Digest64` methods (10 each):
 
-| Category | Methods |
-| --- | --- |
-| Write | `Write` `WriteString` |
+| Category                   | Methods                                                  |
+| -------------------------- | -------------------------------------------------------- |
+| Write                      | `Write` `WriteString`                                    |
 | Read-only (goroutine-safe) | `Sum` `Sum32`/`Sum64` `Size` `BlockSize` `MarshalBinary` |
-| Lifecycle | `Reset` `ResetWithSeed` `UnmarshalBinary` |
+| Lifecycle                  | `Reset` `ResetWithSeed` `UnmarshalBinary`                |
 
 `Digest32`/`Digest64` implement `hash.Hash32`/`hash.Hash64`, `io.Writer`, `io.StringWriter`, and `encoding.BinaryMarshaler`/`BinaryUnmarshaler` (pinned by compile-time assertions). Full contracts: [pkg.go.dev reference](https://pkg.go.dev/github.com/shengyanli1982/xxh2).
 
@@ -207,7 +207,6 @@ CI (GitHub Actions) runs three jobs on every push/PR:
 ## Learn More
 
 - [pkg.go.dev reference](https://pkg.go.dev/github.com/shengyanli1982/xxh2) — full API contracts and godoc (written in Chinese).
-- [Competitive benchmark report](docs/design/xxh2-competitive-benchmark.md) — methodology, per-tier verdict tables, raw data, and declared gaps.
 - [example_test.go](example_test.go) — runnable examples covering all four API surfaces.
 
 ## License
